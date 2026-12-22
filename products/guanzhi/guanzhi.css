@@ -1,0 +1,249 @@
+:root {
+  --paper: #fffcf5;
+  --ink: #312217;
+  --mute: #755c45;
+  --vermilion: #e98f2f;
+  --rust: #a34b0d;
+  --line: #e6caa7;
+  --serif: "Noto Serif SC", serif;
+}
+
+.sheet {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 8.6pt;
+  line-height: 1.55;
+  text-align: justify;
+}
+
+.sheet .panel-inner {
+  justify-content: space-between;
+  padding: 6mm 6.5mm 6.5mm;
+}
+
+.sheet h2 {
+  color: var(--ink);
+  font-weight: 850;
+  letter-spacing: .05em;
+}
+
+.sheet h3 { font-size: 10.8pt; }
+.sheet b { color: var(--rust); }
+.eyebrow { color: var(--rust); letter-spacing: .14em; font-weight: 650; }
+.peaks { display: flex; align-items: baseline; gap: 2mm; }
+.peaks::after {
+  content: "";
+  width: 30mm;
+  height: 5.55mm;
+  background: url("assets/peaks.png") center / contain no-repeat;
+  mix-blend-mode: multiply;
+}
+
+/* 内折页 */
+.tour {
+  background: linear-gradient(155deg, #e98f2fdf, #ffb348f2 50%, #f09936ee),
+              url("assets/mosaic.jpg") center top / cover;
+}
+
+.tour .panel-inner { padding-bottom: 6mm; }
+.tour .eyebrow { color: #562706; }
+.tour h2 {
+  font-size: 13.5pt;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.tour header h2:first-child { font-size: 12.6pt; }
+.tour header { border-bottom: .3mm solid #78370685; padding-bottom: 3.2mm; }
+.tour .invitation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+  margin-top: 4mm;
+  padding: 3mm;
+  border-left: 1mm solid #fff2d8;
+  background: #fff2d8bc;
+  font: 500 9pt/1.65 var(--serif);
+  text-align: left;
+}
+.tour .partners {
+  margin-top: 3.2mm;
+  color: #4a2508;
+  font-size: 7.6pt;
+  line-height: 1.5;
+}
+
+.title { position: relative; }
+.title small {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 8mm 0 3mm;
+  text-align: center;
+  background: linear-gradient(transparent, #211507bc);
+  font-size: 6.4pt;
+  color: white;
+}
+
+/* 封底：两列照片保持错落，机构名称随图走。 */
+.gallery header, .gallery footer, .scan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scan img, .gallery footer img { width: 17.5mm; height: 17.5mm; }
+.scan { font-size: 7.2pt; gap: 2mm; color: var(--rust); }
+.waterfall, .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5mm; }
+.waterfall > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 137mm;
+}
+.waterfall img { width: 100%; height: 28mm; }
+.waterfall > div:first-child img { height: 21mm; }
+.waterfall > div:first-child figure:nth-child(2) img { height: 26mm; }
+.waterfall > div:first-child figure:first-child img { height: 19mm; }
+.waterfall figcaption, .examples figcaption {
+  padding-top: .65mm;
+  font-size: 6.7pt;
+  color: var(--mute);
+  line-height: 1.4;
+}
+.gallery footer {
+  align-items: flex-end;
+  border-top: .45mm solid var(--vermilion);
+  padding-top: 2.5mm;
+  font-size: 6.7pt;
+  line-height: 1.5;
+}
+.publisher { font: 750 13pt/1.8 var(--serif); }
+.phone { font-size: 9pt; }
+.gallery footer > a { text-align: center; }
+.gallery footer img { margin: auto; }
+
+/* 封面 */
+.cover { background: #fff; }
+.title {
+  height: 120mm;
+  text-align: center;
+  background: url("assets/palace.jpg") center 24% / cover;
+  padding-top: 7mm;
+}
+.title img { width: 12mm; margin: auto; }
+.title h2 {
+  font-size: 43pt;
+  font-weight: 900;
+  letter-spacing: .14em;
+  text-indent: .14em;
+  margin-top: 1mm;
+}
+.title h2 span {
+  display: block;
+  margin-top: 2mm;
+  font-size: 17pt;
+  letter-spacing: .22em;
+  text-indent: .22em;
+}
+.title p {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4mm;
+  color: #853905;
+  font: 750 10.5pt var(--serif);
+  letter-spacing: .45em;
+}
+.title p::before, .title p::after {
+  content: "";
+  background: var(--vermilion);
+  width: 8mm;
+  height: .35mm;
+  margin: 0 2mm;
+}
+.cover .panel-inner { height: 90mm; padding-top: 4.5mm; padding-bottom: 0; }
+.cover h3 { font-size: 14pt; }
+.cover .stats {
+  margin-inline: -6.5mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  background: var(--vermilion);
+  color: #391a06;
+  height: 21mm;
+  flex-shrink: 0;
+  padding-inline: 3mm;
+  text-align: center;
+}
+.stats div { display: flex; flex-direction: column-reverse; }
+.stats div + div { border-left: .22mm solid #ffdd9e; }
+.stats dd { font: 800 16pt/1.2 var(--serif); }
+.stats sup { font-size: .65em; }
+.stats dt { font-size: 7.2pt; letter-spacing: .08em; margin-top: 1mm; }
+
+/* 展开内面 */
+.inside { grid-template-rows: 79mm 1fr; }
+.panorama {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  object-position: 50% 77%;
+  border-bottom: 1.2mm solid var(--vermilion);
+}
+.inside .panel-inner { padding-top: 5mm; }
+.inside h2 { font-size: 16pt; }
+.management { background: #fcf0de; }
+.features section h3 { display: flex; align-items: center; margin-bottom: .6mm; }
+.features section p { padding-left: 4.5mm; }
+.features section h3::before {
+  content: "";
+  width: 2mm;
+  height: 2mm;
+  background: var(--vermilion);
+  transform: rotate(45deg);
+  margin: .4mm 2mm 0 .5mm;
+}
+.examples, .player { height: 28mm; }
+.examples img, .player img { width: 100%; aspect-ratio: 16 / 9; }
+.player {
+  display: grid;
+  grid-template-columns: 44mm 1fr;
+  gap: 3mm;
+  align-items: start;
+  font-size: 7.3pt;
+  line-height: 1.45;
+}
+.player b { display: block; font-size: 8.6pt; margin-bottom: .6mm; }
+.sequence { position: relative; display: flex; gap: 1mm; align-items: center; }
+.sequence img { width: calc((100% - 2mm) / 3); aspect-ratio: 660 / 374; }
+.sequence::before, .sequence::after {
+  content: "›";
+  position: absolute;
+  width: 4mm;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--rust);
+  font: bold 11pt/4mm Arial, sans-serif;
+  text-align: center;
+}
+.sequence::before { left: calc(33.333% - 2.17mm); }
+.sequence::after { right: calc(33.333% - 2.17mm); }
+.detail { position: relative; }
+.detail img { width: 100%; height: 54mm; object-position: 50% 49%; }
+.detail figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  background: var(--vermilion);
+  padding: 1.5mm 3mm 2mm;
+  font: 800 19pt/1 var(--serif);
+}
+.detail sup { font-size: 12pt; }
+.detail span { font: 600 8pt var(--serif); margin-left: 1.5mm; }
+.description .resolution {
+  color: var(--rust);
+  margin: 1mm 0 2mm;
+  font-size: 8pt;
+  letter-spacing: .05em;
+  font-weight: 600;
+}

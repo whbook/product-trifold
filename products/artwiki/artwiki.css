@@ -11,6 +11,7 @@
   --line: #d5ccba;
 }
 
+.sheet { font-family: var(--serif); }
 .flap .panel-inner, .search-show .panel-inner { padding-inline: 6mm; }
 
 .copy, .notice, .feat, .item p, .dz p {
@@ -181,7 +182,7 @@
 
 .notice .eyebrow {
   float: right;
-  font: 500 6.6pt/5.6mm "Noto Sans SC", sans-serif;
+  font: 500 6.6pt/5.6mm var(--serif);
 }
 
 .notice h3 { margin-bottom: 1.8mm; color: var(--vermilion); }

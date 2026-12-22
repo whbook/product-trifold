@@ -22,6 +22,10 @@
       index.html
       touchdown.css
       assets/
+    guanzhi/                 观致
+      index.html
+      guanzhi.css
+      assets/
 ```
 
 以后新增产品时，复制 `products/artwiki/` 为新目录，替换文案、图片和产品样式即可。通用折线、纸张尺寸和打印规则不要写进产品目录。
@@ -39,6 +43,7 @@ python -m http.server 8765
 - 目录：http://127.0.0.1:8765/
 - 艺术维基：http://127.0.0.1:8765/products/artwiki/
 - 触点通：http://127.0.0.1:8765/products/touchdown/
+- 观致：http://127.0.0.1:8765/products/guanzhi/
 
 单面核对可用：
 
@@ -46,6 +51,13 @@ python -m http.server 8765
 - http://127.0.0.1:8765/products/artwiki/?sheet=inside
 
 当前阶段只改 HTML，不导出 PDF。确认版式后再导出。
+
+## 观致本版依据
+
+- 外面从左到右为巡展推介、应用场景、产品简介；内面为展播与互动、管理与推广、作品放大精赏。通栏使用《沉浸式古画展厅中的凝望者》。
+- 文案、资源规模、标志、古画与界面图取自 `111.pdf`，主色为手册标题橙 `#E98F2F`。
+- 封底落款为文化发展出版社，业务电话 18611214321（石文芳）。
+- [应用画廊](https://longmai.link/hualang)的现场图按原始编号保存为 `site-编号.jpg`，其中 1 号取视频首帧。封底另附[产品介绍视频](https://longmai.link/guanzhi)二维码。
 
 ## 触点通本版依据
 

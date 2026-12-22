@@ -12,6 +12,7 @@
 .toolbar, .toolbar p, .toolbar a, .sheet-label em { color: #c5d6eb; }
 .toolbar h1, .sheet-label span { color: white; }
 .toolbar nav a:hover { text-decoration-color: #63cfff; }
+.sheet { font-family: var(--serif); }
 .sheet::before, .sheet::after { border-color: #7295b8aa; }
 .sec-head img { outline-color: #87abca; }
 .sheet b, .access dt { color: var(--vermilion); }
@@ -148,7 +149,7 @@
 .inside .panel-inner > section { padding-block: 2.4mm 1mm; }
 .inside .panel-inner > section + section { border-top: .2mm solid var(--line); }
 .inside h3 { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1mm; }
-.inside h3 span { font: 500 8pt "Noto Sans SC", sans-serif; color: var(--mute); margin-left: auto; }
+.inside h3 span { font: 500 8pt var(--serif); color: var(--mute); margin-left: auto; }
 .inside em { font: 600 13pt/1.2 var(--serif); color: var(--vermilion); }
 .inside section p:not(.eyebrow) { font-size: 9.1pt; line-height: 1.55; }
 .inside b { white-space: nowrap; }
