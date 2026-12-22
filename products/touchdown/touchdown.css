@@ -1,0 +1,154 @@
+:root {
+  --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --stage: #151d2d;
+  --paper: #fafcfe;
+  --panel: #edf4fa;
+  --ink: #122945;
+  --mute: #506883;
+  --vermilion: #1753a0;
+  --line: #bdcfe2;
+}
+
+.toolbar, .toolbar p, .toolbar a, .sheet-label em { color: #c5d6eb; }
+.toolbar h1, .sheet-label span { color: white; }
+.toolbar nav a:hover { text-decoration-color: #63cfff; }
+.sheet::before, .sheet::after { border-color: #7295b8aa; }
+.sec-head img { outline-color: #87abca; }
+.sheet b, .access dt { color: var(--vermilion); }
+.copy, .access, .inside section p:not(.eyebrow) {
+  font: 480 10pt/1.62 var(--serif);
+  text-align: justify;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+/* 月轮上方留给字标，江面下方收尾。 */
+.cover {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 11mm 0 12mm;
+  background: #0b2453 url("assets/moon-river.jpg") center / cover;
+  color: white;
+}
+.brand { width: 14mm; height: 14mm; }
+.wordmark { width: 56mm; margin-top: 7.5mm; text-align-last: justify; }
+.name { font: 800 38pt/1.16 var(--serif); }
+.cover .subtitle { margin-top: 3.4mm; font: 600 13pt/1.4 var(--serif); }
+.slogan { font: 600 10pt/1.4 var(--serif); color: #bbebff; }
+.cover .slogan {
+  margin-top: auto;
+  color: #ffe6b1;
+  font-size: 11pt;
+  letter-spacing: .36em;
+  padding-left: .36em;
+}
+
+/* 内折页与封底 */
+.flap .panel-inner { padding-inline: 6mm; }
+.copy { font-size: 9.6pt; line-height: 1.56; }
+.copy p + p { margin-top: 2.2mm; }
+.flap .home { margin-block: auto; }
+.home img { width: 100%; }
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 2.4mm 0;
+  color: var(--mute);
+  font-size: 8.5pt;
+  background: var(--panel);
+  border-top: .4mm solid #6794c4;
+}
+.numbers div { padding: 1.5mm 5mm; }
+.numbers div:nth-child(even) { border-left: .2mm solid var(--line); }
+.numbers dd { font: 600 9.5pt/1.35 var(--serif); color: var(--ink); }
+.numbers b { font-size: 17pt; font-variant-numeric: lining-nums; }
+.back {
+  display: grid;
+  grid-template-rows: 59mm 1fr;
+  background: var(--panel);
+  text-align: center;
+}
+.back-art { width: 100%; height: 59mm; }
+.back .panel-inner { padding: 7mm 9mm 9mm; justify-content: space-between; }
+.back h2 { font-size: 16pt; }
+.access { border-block: .2mm solid var(--line); }
+.access div { padding-block: 4.8mm; }
+.access div + div { border-top: .2mm solid var(--line); }
+.access dt { font-size: 11.5pt; margin-bottom: 1mm; font-weight: 750; }
+.publisher { font: 750 12pt var(--serif); letter-spacing: .07em; }
+.back .phone { margin-top: 1.8mm; font-size: 9pt; }
+.phone a { font-weight: 700; letter-spacing: .05em; }
+
+/* 波纹横贯整张纸，标题、栏目和终端分别落在各自的折内。 */
+.inside { grid-template-rows: 88mm 1fr; }
+.panorama {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  background: #102e66 url("assets/waves.svg") 0 0 / 100% 100%;
+  color: white;
+  text-align: center;
+}
+.panorama > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9mm 5mm 7mm;
+}
+.panorama .wing { padding: 15mm 6.5mm 7mm; }
+.panorama .center { justify-content: start; text-shadow: 0 .6mm 2mm #03183880; }
+.panorama .slogan { letter-spacing: .24em; padding-left: .24em; font-size: 11pt; }
+.panorama .name { margin-block: 6mm 3.5mm; font-size: 34pt; letter-spacing: .18em; padding-left: .18em; }
+.panorama .subtitle { font: 650 12pt var(--serif); letter-spacing: .25em; padding-left: .25em; }
+.topics, .devices, .systems { display: flex; align-items: end; }
+.topics {
+  width: 100%;
+  gap: 1mm;
+  align-items: center;
+  transform: perspective(130mm) rotateY(20deg);
+}
+.right .topics { transform: perspective(130mm) rotateY(-20deg); }
+.topics figure {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.2mm;
+  border: .25mm solid #9bc1e4;
+  box-shadow: 0 1.7mm 3mm #020b2f80;
+  background: linear-gradient(110deg,#4d47a2,#237999);
+}
+.topics figure:nth-child(even) { background: linear-gradient(110deg,#a34868,#a6633e); }
+.topics img { width: 100%; aspect-ratio: 1.12; }
+.topics figcaption { font: 600 7.8pt/5.5mm var(--serif); }
+.devices { gap: 10mm; }
+.devices figure {
+  width: 31mm;
+  padding: 2mm 1mm 1.6mm;
+  background: #edf6ff22;
+  border: .2mm solid #b2dcff59;
+  border-radius: 2.5mm;
+}
+.devices img { width: 100%; height: 17mm; object-fit: contain; }
+.devices figcaption, .systems figcaption {
+  margin-top: 1.4mm;
+  font-size: 8pt;
+  font-weight: 500;
+  letter-spacing: .05em;
+}
+.center .systems { margin: auto 0 1.6mm; gap: 3mm; }
+.systems figure { width: 18mm; }
+.systems svg { display: block; margin: auto; width: 9mm; height: 9mm; color: #9be3ff; fill: currentColor; }
+
+.research { background: var(--panel); }
+.inside .panel-inner { display: grid; grid-template-rows: auto repeat(4, 1fr); padding-block: 5mm 4mm; }
+.inside .sec-head { margin-bottom: .8mm; padding-bottom: 2.5mm; }
+.inside .sec-head img { width: 17mm; height: 17mm; }
+.inside .panel-inner > section { padding-block: 2.4mm 1mm; }
+.inside .panel-inner > section + section { border-top: .2mm solid var(--line); }
+.inside h3 { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1mm; }
+.inside h3 span { font: 500 8pt "Noto Sans SC", sans-serif; color: var(--mute); margin-left: auto; }
+.inside em { font: 600 13pt/1.2 var(--serif); color: var(--vermilion); }
+.inside section p:not(.eyebrow) { font-size: 9.1pt; line-height: 1.55; }
+.inside b { white-space: nowrap; }

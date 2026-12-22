@@ -9,6 +9,7 @@
   index.html                 产品目录
   shared/
     css/trifold.css          A4 三折页通用版式与打印规则
+    css/series.css           系列章首、正文基础样式与预览缩放
     css/catalog.css          目录页样式
     js/preview.js            单面预览参数
     fonts/                   思源宋体、思源黑体
@@ -16,6 +17,10 @@
     artwiki/                 艺术维基
       index.html
       artwiki.css
+      assets/
+    touchdown/               触点通
+      index.html
+      touchdown.css
       assets/
 ```
 
@@ -33,6 +38,7 @@ python -m http.server 8765
 
 - 目录：http://127.0.0.1:8765/
 - 艺术维基：http://127.0.0.1:8765/products/artwiki/
+- 触点通：http://127.0.0.1:8765/products/touchdown/
 
 单面核对可用：
 
@@ -40,6 +46,14 @@ python -m http.server 8765
 - http://127.0.0.1:8765/products/artwiki/?sheet=inside
 
 当前阶段只改 HTML，不导出 PDF。确认版式后再导出。
+
+## 触点通本版依据
+
+- 外面从左到右为内折页、封底、封面（97 / 100 / 100 mm），内面镜像对位。
+- 封面为整幅月夜山水插画 `assets/moon-river.jpg`。内面横幅保留原 Banner 的布局，末栏按官网和产品首页更新为“益于智”。
+- 简介采用指定原文，八大栏目、三项工具与联想题有奖竞猜依据[触点通官网](https://longmai.link/touchdown)。
+- 封底写适用对象：教育院校、公共文化机构、其他各类单位。
+- 落款只写文化发展出版社，业务电话 18611214321（石文芳）。
 
 ## 艺术维基本版依据
 

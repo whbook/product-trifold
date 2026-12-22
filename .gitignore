@@ -9,34 +9,6 @@ Desktop.ini
 .env
 .env.*
 
-# 参考手册、抽页和裁图：体积大，且不宜公开
-/ref/
-
-# 本地核对截图
+# 本地核对截图与导出稿
 /preview/
-
-# 旧稿与导出 PDF
 *.pdf
-
-# 早期方案稿，数据和落款已过时
-products/artwiki/设计方案.md
-
-# 成稿已不再引用的旧素材
-products/artwiki/assets/back-texture.jpg
-products/artwiki/assets/bronzino.jpg
-products/artwiki/assets/collage.jpg
-products/artwiki/assets/cover-embed-0.jpg
-products/artwiki/assets/cover-embed-1.jpg
-products/artwiki/assets/cover-embed-2.jpg
-products/artwiki/assets/cover-footer.png
-products/artwiki/assets/cover-spread-preview.png
-products/artwiki/assets/eye-detail.jpg
-products/artwiki/assets/lockup.png
-products/artwiki/assets/logo.png
-products/artwiki/assets/qingming.jpg
-products/artwiki/assets/qr-b.png
-products/artwiki/assets/qr-c.png
-products/artwiki/assets/starry-detail.jpg
-products/artwiki/assets/ui-search-grid.jpg
-products/artwiki/assets/ui-search.jpg
-products/artwiki/assets/viewer-bar.jpg

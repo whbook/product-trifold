@@ -105,6 +105,12 @@ html, body {
 .sheet::before { left: 100mm; }
 .sheet::after { left: 197mm; }
 
+/* 右封面包芯折：短翼收进封底，翻面后两条压痕镜像对位。 */
+.roll.outside { grid-template-columns: 97mm 100mm 100mm; }
+.roll.outside::before { left: 97mm; }
+.roll.inside { grid-template-columns: 100mm 100mm 97mm; }
+.roll.inside::after { left: 200mm; }
+
 .panel {
   position: relative;
   overflow: hidden;
