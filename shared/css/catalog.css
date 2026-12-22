@@ -1,0 +1,107 @@
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("../fonts/NotoSerifSC-VF.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Sans SC";
+  src: url("../fonts/NotoSansSC-VF.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f7f4ee;
+  --ink: #2b2b2b;
+  --mute: #7a756c;
+  --vermilion: #c23a2b;
+  --line: #d9d2c5;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: #2a2622;
+  color: var(--ink);
+  font-family: "Noto Sans SC", sans-serif;
+}
+
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 72px;
+}
+
+.kicker {
+  margin: 0;
+  color: #cbbfae;
+  letter-spacing: 0.18em;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 10px 0 8px;
+  color: #f4eee4;
+  font-family: "Noto Serif SC", serif;
+  font-size: 36px;
+  font-weight: 650;
+}
+
+.lead {
+  margin: 0 0 28px;
+  max-width: 42em;
+  color: #d8cfc2;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 20px;
+  padding: 16px;
+  background: var(--paper);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card img {
+  width: 180px;
+  height: 128px;
+  object-fit: cover;
+  display: block;
+}
+
+.card h2 {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", serif;
+  font-size: 24px;
+  color: var(--vermilion);
+}
+
+.card p {
+  margin: 0;
+  color: var(--mute);
+  line-height: 1.6;
+}
+
+.note {
+  margin-top: 28px;
+  color: #cbbfae;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  color: #f4eee4;
+}

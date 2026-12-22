@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>产品三折页</title>
+  <link rel="stylesheet" href="shared/css/catalog.css">
+</head>
+<body>
+  <main class="wrap">
+    <p class="kicker">LOCAL PREVIEW</p>
+    <h1>产品三折页</h1>
+    <p class="lead">每个产品单独放在 <code>products/</code> 目录中。先在浏览器里改稿，确认后再导出 PDF。</p>
+    <div class="cards">
+      <a class="card" href="products/artwiki/index.html">
+        <img src="products/artwiki/assets/cover-panel.jpg" alt="艺术维基封面拼贴">
+        <div>
+          <h2>艺术维基</h2>
+          <p>全球艺术资源库 · A4 双面三折页 · 高校与图书馆采购稿</p>
+        </div>
+      </a>
+    </div>
+    <p class="note">本地预览：在本目录运行 <code>python -m http.server 8765</code>，然后打开 <code>http://127.0.0.1:8765/</code>。</p>
+  </main>
+</body>
+</html>
