@@ -1,0 +1,175 @@
+:root {
+  --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+  --stage: #171e2d;
+  --ink: #142442;
+  --mute: #596477;
+  --paper: #fffefb;
+  --panel: #f6f1e7;
+  --line: #d9cfbd;
+  --vermilion: #b52e1b;
+}
+
+.sheet {
+  font: 500 9.5pt/1.6 var(--serif);
+  text-align: justify;
+  line-break: strict;
+  text-wrap: pretty;
+}
+.sheet h2 { color: var(--ink); font-weight: 800; }
+.sheet b, .eyebrow { color: var(--vermilion); }
+.sheet .panel-inner { justify-content: space-between; }
+.sec-head { margin-bottom: 0; }
+.back, .writing { background: var(--panel); }
+
+/* 封面 */
+.cover {
+  background: #fffaf0 url("assets/cover.jpg") center / cover;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15mm;
+  text-align: center;
+}
+.brand { width: 13mm; height: 13mm; }
+.cover h2 {
+  margin: 10mm 0 0;
+  font-size: 40pt;
+  letter-spacing: .12em;
+  text-indent: .12em;
+  font-weight: 900;
+}
+.cover h2 span {
+  display: block;
+  margin-top: 4mm;
+  font-size: 14pt;
+  font-weight: 650;
+  letter-spacing: .25em;
+  text-indent: .25em;
+}
+.cover .site {
+  margin-top: 3mm;
+  color: var(--ink);
+  font-size: 9pt;
+  letter-spacing: .02em;
+}
+.cover p {
+  margin-top: 10mm;
+  display: flex;
+  align-items: center;
+  gap: 3mm;
+  color: var(--vermilion);
+  font: 750 12pt/1.5 var(--serif);
+  letter-spacing: .09em;
+}
+.cover p::before, .cover p::after {
+  content: "";
+  background: #bf8836;
+  width: 7mm;
+  height: .3mm;
+}
+
+/* 内折页 */
+.copy p + p { margin-top: 2.2mm; }
+.copy p:nth-child(3) { margin-top: 3.5mm; }
+.scale { position: relative; }
+.scale img { width: 100%; }
+.scale figcaption {
+  position: absolute;
+  top: 6mm;
+  left: 5mm;
+  font-size: 8pt;
+  color: var(--mute);
+}
+.scale b { display: block; font-size: 15pt; line-height: 1.4; }
+.scale b + b { margin-top: 4mm; }
+.estimate {
+  padding: 3.5mm 4mm;
+  border-top: .45mm solid var(--vermilion);
+  background: var(--panel);
+}
+.estimate dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 2.5mm 0;
+}
+.estimate dl div + div { border-left: .25mm solid var(--line); padding-left: 5mm; }
+.estimate dt { font-size: 8.5pt; }
+.estimate dd { color: var(--vermilion); font-weight: 750; font-size: 12pt; }
+.estimate p { color: var(--mute); font-size: 8pt; line-height: 1.5; }
+
+/* 封底 */
+.back header, .scan, .back footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.back img { width: 19mm; height: 19mm; }
+.back .scan { gap: 2mm; font-size: 7.5pt; line-height: 1.35; text-align: right; }
+.back section {
+  display: grid;
+  grid-template-columns: 1fr 21mm;
+  column-gap: 2mm;
+  padding-top: 3mm;
+  border-top: .25mm solid var(--line);
+}
+.back h3 { color: var(--vermilion); }
+.back dl {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  white-space: nowrap;
+  font: 550 8.2pt/1.45 var(--serif);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+.back dt { display: flex; justify-content: flex-start; align-items: center; gap: 1mm; color: var(--mute); }
+.back dd { padding-left: 4.3mm; }
+.back dd + dt { margin-top: 1.5mm; }
+.back dt svg {
+  width: 3.3mm;
+  height: 3.3mm;
+  fill: none;
+  stroke: var(--vermilion);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.back ul { line-height: 1.8; }
+.back section:first-of-type a { white-space: nowrap; }
+.back .more { color: var(--mute); }
+.back footer {
+  border-top: .45mm solid var(--vermilion);
+  padding-top: 3.5mm;
+  font-size: 9pt;
+  line-height: 1.8;
+}
+.publisher { font-size: 13pt; letter-spacing: .07em; font-weight: 750; }
+.back footer > a { text-align: center; font-size: 7.5pt; }
+
+/* 三本示例书和对应说明均避开折线 */
+.inside { grid-template-rows: 67mm 1fr; }
+.panorama {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  background: var(--ink);
+  color: white;
+}
+.panorama img { position: absolute; width: 100%; height: 100%; }
+.panorama section { position: relative; padding: 0 7mm 0 46mm; }
+.panorama .eyebrow { color: #f1c680; font-size: 8.2pt; letter-spacing: .1em; }
+.panorama h3 { font-size: 17pt; margin: 2mm 0 3mm; letter-spacing: .09em; }
+.inside .panel-inner {
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  padding-block: 5mm 4mm;
+}
+.inside .sec-head { padding-bottom: 3mm; }
+.inside .sec-head img { width: 17mm; height: 17mm; }
+.inside .panel-inner section { padding-top: 3mm; }
+.inside .panel-inner section + section { border-top: .2mm solid var(--line); }
+.inside .panel h3 { display: flex; align-items: baseline; gap: 2mm; margin-bottom: 1mm; }
+.inside .scenarios h3 { color: var(--vermilion); }
+.inside em { font: 600 13pt/1.2 var(--serif); color: var(--vermilion); }
