@@ -11,7 +11,7 @@
 }
 
 .sheet {
-  font: 440 9.3pt/1.62 var(--sans);
+  font: 440 11.7pt/1.62 var(--sans);
   text-align: justify;
   text-wrap: pretty;
   line-break: strict;
@@ -20,33 +20,35 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 8mm 7mm 8.5mm;
+  padding-block: calc(10mm + var(--bleed)) calc(10.6mm + var(--bleed));
+  padding-inline: calc(8.8mm + var(--left-bleed, 0mm)) calc(8.8mm + var(--right-bleed, 0mm));
 }
+
 .rubric {
   display: flex;
   align-items: center;
-  gap: 3mm;
+  gap: 3.8mm;
   color: var(--gold);
-  font: 650 8.5pt/1 var(--sans);
+  font: 650 10.7pt/1 var(--sans);
   letter-spacing: .2em;
 }
-.rubric span { font: 750 16pt/1 var(--serif); letter-spacing: 0; }
+.rubric span { font: 750 20.2pt/1 var(--serif); letter-spacing: 0; }
 .rubric::after {
   content: "";
   height: .35mm;
   flex: 1;
-  background: linear-gradient(to right, #c59954 10mm, var(--line) 10mm);
+  background: linear-gradient(to right, #c59954 12.5mm, var(--line) 12.5mm);
 }
 .sheet h2 {
   color: var(--blue);
-  font: 850 18.7pt/1.28 var(--serif);
+  font: 850 23.6pt/1.28 var(--serif);
   text-align: left;
-  margin: 3mm 0 0;
+  margin: 3.8mm 0 0;
   letter-spacing: .015em;
 }
 .sheet h3 {
-  margin-bottom: 1.7mm;
-  font: 800 12pt/1.35 var(--serif);
+  margin-bottom: 2.1mm;
+  font: 800 15.1pt/1.35 var(--serif);
   color: var(--blue);
   text-align: left;
   letter-spacing: .01em;
@@ -55,11 +57,11 @@
 .terms {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 2mm 3mm;
-  font-size: 9pt;
+  gap: 2.5mm 3.8mm;
+  font-size: 11.3pt;
   text-align: left;
 }
-.sheet p + .terms { margin-top: 3mm; }
+.sheet p + .terms { margin-top: 3.8mm; }
 .sheet svg {
   fill: none;
   stroke: var(--blue);
@@ -74,131 +76,135 @@
   color: var(--blue);
   background: linear-gradient(white 60%, #edf5ff);
 }
-.cover h2 { margin: 36mm 7mm 0; }
+.cover h2 { margin: 45mm 8.8mm 0; }
 .cover img { width: 100%; height: auto; }
-.subtitle { padding-top: 5mm; font: 720 11.7pt/1.5 var(--serif); letter-spacing: .045em; }
+.subtitle { padding-top: 6.2mm; font: 720 14.7pt/1.5 var(--serif); letter-spacing: .045em; }
 .cover a {
   display: inline-block;
-  margin-top: 10mm;
-  font: 520 9.5pt/1.4 var(--sans);
+  margin-top: 12.5mm;
+  font: 520 12pt/1.4 var(--sans);
   letter-spacing: .045em;
 }
 .cover svg { position: absolute; bottom: 0; left: 0; width: 100%; stroke: none; }
 
 /* 适用单位与咨询 */
 .panel.back { padding-bottom: 0; background: var(--mist); }
-.back .audiences { display: grid; flex: 1; grid-template-rows: repeat(4, 1fr); padding-block: 3mm; }
+.back .audiences { display: grid; flex: 1; grid-template-rows: repeat(4, 1fr); padding-block: 3.8mm; }
 .audiences li {
   display: grid;
-  grid-template-columns: 10mm 1fr;
-  gap: 3.5mm;
+  grid-template-columns: 12.5mm 1fr;
+  gap: 4.4mm;
   align-content: center;
 }
 .audiences li + li { border-top: .2mm solid #cad9eb; }
 .audiences svg { width: 100%; }
 .audiences .accent { stroke: var(--gold); }
-.audiences h3 { margin-bottom: 1mm; }
+.audiences h3 { margin-bottom: 1.2mm; }
 .audiences li:first-child h3 { color: #e60012; }
-.audiences p { font-size: 9.1pt; line-height: 1.55; }
+.audiences p { font-size: 11.5pt; line-height: 1.55; }
 .back footer {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  margin-inline: -7mm;
-  padding: 5mm 7mm 7mm;
+  margin-left: -8.8mm;
+  margin-right: calc(-8.8mm - var(--bleed));
+  padding: 6.2mm 8.8mm calc(8.8mm + var(--bleed));
+  padding-right: calc(8.8mm + var(--bleed));
   color: #fff;
   background: #092f72;
   border-top: .65mm solid #c69a55;
-  font-size: 8pt;
+  font-size: 10.1pt;
   text-align: left;
 }
-.contact a { display: block; color: #ffe0a0; margin: .5mm 0 1.8mm; font: 800 15pt/1.2 var(--serif); }
-.contact p:first-child { font-weight: 620; letter-spacing: .2em; }
+.contact { display: flex; flex-direction: column; width: max-content; }
+.contact a { display: block; color: #ffe0a0; margin: .5mm 0 2.2mm; font: 800 18.9pt/1.2 var(--serif); }
+.contact :is(p, a) { text-align: justify; text-align-last: justify; }
+.contact p:first-child { font-weight: 620; }
 .qr { text-align: center; }
-.qr img { width: 18.8mm; padding: 1.2mm; background: white; margin-bottom: 1mm; }
+.qr img { width: 23.5mm; padding: 1.5mm; background: white; margin-bottom: 1.2mm; }
 
 /* 行业现状 */
-.obstacles li { position: relative; padding-left: 5mm; }
+.obstacles li { position: relative; padding-left: 6.2mm; }
 .obstacles li::before, .points li::before {
   content: "";
   position: absolute;
   left: .3mm;
-  top: 2.1mm;
-  width: 1.6mm;
-  height: 1.6mm;
+  top: 2.6mm;
+  width: 2mm;
+  height: 2mm;
   transform: rotate(45deg);
   background: #bf8b40;
 }
-.obstacles li + li { margin-top: 3mm; }
-.obstacles h3 { margin-bottom: .7mm; font-size: 11.4pt; }
-.research { border-top: .35mm solid var(--line); padding-top: 4mm; }
-.research h3 { font-size: 13pt; }
+.obstacles li + li { margin-top: 3.8mm; }
+.obstacles h3 { margin-bottom: .7mm; font-size: 14.4pt; }
+.research { border-top: .35mm solid var(--line); padding-top: 5mm; }
+.research h3 { font-size: 16.4pt; }
 .takeaway {
   background: var(--mist);
   border-left: .8mm solid #c39752;
-  padding: 3mm 3.5mm;
+  padding: 3.8mm 4.4mm;
   color: var(--blue);
-  font-size: 9pt;
+  font-size: 11.3pt;
 }
 
 /* 左、中栏首个小标题等高，余白只分配在后续段落之间。 */
-.inside :is(.sources, .training) > header { flex: 0 0 24mm; }
-.inside :is(.sources, .training) > section:first-of-type ~ * { margin-top: auto; }
+:is(.sources, .training) > header { flex: 0 0 30mm; }
+:is(.sources, .training) > section:first-of-type ~ * { margin-top: auto; }
 
 /* 证据链 */
-.sources h2 { font-size: 17.9pt; letter-spacing: 0; }
+.sources h2 { font-size: 22.6pt; letter-spacing: 0; }
 .sources blockquote {
   margin: 0;
-  padding: 3.6mm 0;
+  padding: 4.5mm 0;
   text-align: center;
   background: #0b377d;
   color: #fff;
-  font: 780 16pt/1.5 var(--serif);
+  font: 780 20.2pt/1.5 var(--serif);
   letter-spacing: .1em;
 }
 .sources blockquote::before, .sources blockquote::after { color: #f4cf87; }
 .sources blockquote::before { content: "“"; }
 .sources blockquote::after { content: "”"; }
-.rag { background: var(--mist); padding: 3.5mm 2mm; text-align: center; }
-.rag h3 { text-align: center; font-size: 10.6pt; margin-bottom: 3mm; }
-.rag ul { display: flex; color: var(--blue); font-size: 8.8pt; font-weight: 580; }
+.rag { background: var(--mist); padding: 4.4mm 2.5mm; text-align: center; }
+.rag h3 { text-align: center; font-size: 13.4pt; margin-bottom: 3.8mm; }
+.rag ul { display: flex; color: var(--blue); font-size: 11.1pt; font-weight: 580; }
 .rag li { flex: 1; position: relative; }
-.rag svg { display: block; width: 10mm; margin: auto auto 1mm; }
+.rag svg { display: block; width: 12.5mm; margin: auto auto 1.2mm; }
 .rag li + li::before {
   content: "";
   position: absolute;
-  top: 4.2mm;
-  left: -4mm;
-  width: 8mm;
-  height: 2mm;
+  top: 5.2mm;
+  left: -5mm;
+  width: 10mm;
+  height: 2.5mm;
   background: #b57b28;
   clip-path: polygon(0 40%, 75% 40%, 70% 0, 100% 50%, 70% 100%, 75% 60%, 0 60%);
 }
 
 /* 史事记录 */
 .training { background: var(--mist); }
-.points li { position: relative; padding-left: 4mm; }
-.points li::before { top: 2mm; width: 1.3mm; height: 1.3mm; }
-.points li + li { margin-top: 2.6mm; }
+.points li { position: relative; padding-left: 5mm; }
+.points li::before { top: 2.5mm; width: 1.6mm; height: 1.6mm; }
+.points li + li { margin-top: 3.2mm; }
 .record { background: white; text-align: center; }
 .record figcaption {
-  padding: 1.8mm;
+  padding: 2.2mm;
   color: white;
   background: var(--blue);
-  font: 650 10.2pt/1.4 var(--sans);
+  font: 650 12.9pt/1.4 var(--sans);
   letter-spacing: .07em;
 }
 .record dl {
   display: grid;
-  grid-template-columns: 25mm 1fr;
-  font-size: 9pt;
+  grid-template-columns: 31mm 1fr;
+  font-size: 11.3pt;
   border: .2mm solid var(--line);
   border-top: 0;
 }
-.record :is(dt, dd) { padding: 1.35mm 0; }
+.record :is(dt, dd) { padding: 1.7mm 0; }
 .record :is(dt, dd):nth-child(n+3) { border-top: .2mm solid #d5e0ec; }
 .record dt {
-  padding-inline: 4mm;
+  padding-inline: 5mm;
   text-align-last: justify;
   font-weight: 620;
   color: var(--blue);
@@ -206,32 +212,32 @@
 }
 
 /* 平台方案 */
-.solution h3 { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }
+.solution h3 { display: flex; align-items: center; gap: 3.8mm; margin-bottom: 3.1mm; }
 .solution h3::after { content: ""; flex: 1; height: .25mm; background: var(--line); }
 .path { padding: 0; margin: 0; list-style: none; }
-.path li { position: relative; padding-left: 10mm; counter-increment: step; }
-.path li:not(:last-child) { padding-bottom: 2.5mm; }
+.path li { position: relative; padding-left: 12.5mm; counter-increment: step; }
+.path li:not(:last-child) { padding-bottom: 3.1mm; }
 .path li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 3.1mm;
-  top: 6mm;
-  bottom: -1mm;
+  left: 3.9mm;
+  top: 7.5mm;
+  bottom: -1.2mm;
   border-left: .35mm solid var(--line);
 }
 .path li::before {
   content: counter(step);
   position: absolute;
   left: 0;
-  width: 6.5mm;
+  width: 8.1mm;
   border-radius: 50%;
   background: var(--blue);
   color: white;
   text-align: center;
-  font: 660 9.5pt/6.5mm var(--sans);
+  font: 660 12pt/8.1mm var(--sans);
 }
-.path strong { font-size: 10.4pt; }
+.path strong { font-size: 13.1pt; }
 .advantages dt { color: var(--gold); }
-.advantages b { color: var(--blue); font-size: 10pt; }
+.advantages b { color: var(--blue); font-size: 12.6pt; }
 .advantages sup { line-height: 0; }
-.advantages .note { margin-top: 2mm; color: #465c75; font-size: 7.8pt; }
+.advantages .note { margin-top: 2.5mm; color: #465c75; font-size: 9.8pt; }

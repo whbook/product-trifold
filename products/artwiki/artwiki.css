@@ -1,5 +1,3 @@
-@import url("../../shared/css/series.css");
-
 /* 屏幕校样：只缩放整张纸，不让窗口宽度改变正文断行。 */
 :root {
   --stage: #252422;
@@ -12,7 +10,7 @@
 }
 
 .sheet { font-family: var(--serif); }
-.flap .panel-inner, .search-show .panel-inner { padding-inline: 6mm; }
+.flap .panel-inner, .search-show .panel-inner { padding-inline: 7.5mm; }
 
 .copy, .notice, .feat, .item p, .dz p {
   font-family: var(--serif);
@@ -36,26 +34,27 @@
   inset: 0;
   z-index: -1;
   width: 100%;
-  height: 186mm;
+  height: calc(230mm + var(--bleed));
   object-position: center top;
+  mask-image: linear-gradient(black 60%, transparent 78%);
   mix-blend-mode: multiply;
 }
 
 .cover-brand {
   display: flex;
   flex-direction: column;
-  gap: 3.5mm;
-  margin-bottom: 13mm;
+  gap: 4.4mm;
+  margin-bottom: 16mm;
   align-items: center;
 }
 
 .cover-brand img {
-  width: 18mm;
-  height: 18mm;
+  width: 22.5mm;
+  height: 22.5mm;
 }
 
 .cover-brand > div {
-  width: 55mm;
+  width: 69mm;
 }
 
 .cover-name,
@@ -68,127 +67,126 @@
 }
 
 .cover-name {
-  font: 800 31pt/1.16 var(--serif);
+  font: 800 39.1pt/1.16 var(--serif);
 }
 
 .cover .cover-sub {
-  margin-top: 2.4mm;
-  font: 650 13pt/1.4 var(--serif);
+  margin-top: 3mm;
+  font: 650 16.4pt/1.4 var(--serif);
 }
 
 .cover .cover-slogan {
-  margin-top: 4mm;
-  padding-top: 3.5mm;
+  margin-top: 5mm;
+  padding-top: 4.4mm;
   border-top: .25mm solid #bba98a;
   color: var(--vermilion);
-  font: 600 10pt/1.4 var(--serif);
+  font: 600 12.6pt/1.4 var(--serif);
 }
 
-/* 封底 */
+/* 联系栏 */
 .back {
   display: grid;
-  grid-template-rows: 59mm 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 74mm 1fr;
   background: var(--panel);
   text-align: center;
 }
 
 .back-art {
-  width: 100%;
-  height: 59mm;
   object-position: center 55%;
 }
 
 .back .panel-inner {
-  padding: 7mm 9mm 9mm;
+  padding: 8.8mm 11.2mm 11.2mm;
   justify-content: space-between;
 }
 
-.back h2 { font-size: 16pt; }
+.back h2 { font-size: 20.2pt; }
 .access { border-block: .2mm solid var(--line); }
 
 .access div {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3mm;
-  padding: 2.5mm 0;
+  gap: 3.8mm;
+  padding: 3.1mm 0;
 }
 
 .access div + div { border-top: .2mm solid var(--line); }
-.access dt { font: 700 10pt var(--serif); letter-spacing: .08em; }
-.access dd { font-size: 10.5pt; font-weight: 650; text-align: right; }
+.access dt { font: 700 12.6pt var(--serif); letter-spacing: .08em; }
+.access dd { font-size: 13.2pt; font-weight: 650; text-align: right; }
 
 .access dd span {
   display: block;
   margin-top: .4mm;
   color: var(--mute);
-  font-size: 8pt;
+  font-size: 10.1pt;
   font-weight: 450;
 }
 
 .qr-row {
   display: flex;
   justify-content: center;
-  gap: 9mm;
+  gap: 11.2mm;
 }
 
 .qr-row figcaption {
-  margin-top: 1.6mm;
-  font-size: 8.4pt;
+  margin-top: 2mm;
+  font-size: 10.6pt;
   letter-spacing: .06em;
 }
 
 .qr-row img {
-  width: 31.6mm;
-  height: 31.6mm;
-  padding: 1.8mm;
+  width: 39.5mm;
+  height: 39.5mm;
+  padding: 2.2mm;
   object-fit: contain;
   background: #fff;
 }
 
 .imprint {
-  padding-top: 4mm;
+  padding-top: 5mm;
   border-top: .25mm solid var(--line);
 }
 
 .publisher {
-  font: 750 13pt var(--serif);
+  font: 750 16.4pt var(--serif);
   letter-spacing: .12em;
 }
 
 .imprint .phone {
-  margin-top: 1.6mm;
-  font-size: 9pt;
+  margin-top: 2mm;
+  font-size: 11.3pt;
   font-weight: 500;
 }
 
 .phone a { font-weight: 700; letter-spacing: .05em; }
 
-/* 内折页 */
+/* 介绍栏 */
 .flap { background: #fffdf8; }
-.copy { font-size: 10.2pt; line-height: 1.58; }
-.copy p + p { margin-top: 2.6mm; }
+.copy { font-size: 12.9pt; line-height: 1.58; }
+.copy p + p { margin-top: 3.2mm; }
 .copy b { font-weight: 750; }
 .copy p:last-child b { color: var(--vermilion); }
 
 .notice {
   margin-top: auto;
-  padding: 3mm;
+  padding: 3.8mm;
   border-top: .35mm solid #baaa90;
   background: var(--panel);
-  font-size: 8.15pt;
+  font-size: 10.3pt;
   line-height: 1.5;
 }
 
 .notice .eyebrow {
   float: right;
-  font: 500 6.6pt/5.6mm var(--serif);
+  font: 500 8.3pt/7mm var(--serif);
 }
 
-.notice h3 { margin-bottom: 1.8mm; color: var(--vermilion); }
-.notice ul { margin-block: 1.5mm; }
+.notice h3 { margin-bottom: 2.2mm; color: var(--vermilion); }
+.notice ul { margin-block: 1.9mm; }
 .notice li {
-  padding-left: 3mm;
+  padding-left: 3.8mm;
   position: relative;
   text-align: left;
   text-wrap: balance;
@@ -199,12 +197,12 @@
   position: absolute;
   left: 0;
   top: .62em;
-  width: 1mm;
-  height: 1mm;
+  width: 1.2mm;
+  height: 1.2mm;
   background: var(--vermilion);
 }
 
-/* 内面：统一章节顺序、标题基线和页脚留白 */
+/* 第③至⑤栏：统一章节顺序、标题基线和页脚留白 */
 .feat-stack, .features-more .block, .features-more .items {
   flex: 1;
   display: flex;
@@ -212,33 +210,33 @@
   justify-content: space-between;
 }
 
-.inside h3 {
+.chapter h3 {
   display: flex;
   align-items: baseline;
-  gap: 2.2mm;
-  margin-bottom: 1.8mm;
+  gap: 2.8mm;
+  margin-bottom: 2.2mm;
 }
 
-.inside em {
-  font: 600 14pt/1.2 var(--serif);
+.chapter em {
+  font: 600 17.6pt/1.2 var(--serif);
   color: var(--vermilion);
 }
 
 .feat {
-  font-size: 9.1pt;
+  font-size: 11.5pt;
   line-height: 1.58;
 }
 
 .feat + .feat {
-  padding-top: 2.5mm;
+  padding-top: 3.1mm;
   border-top: .2mm solid var(--line);
 }
 
-.feat > ul li + li { margin-top: 1.2mm; }
+.feat > ul li + li { margin-top: 1.5mm; }
 .feat b { color: var(--vermilion); white-space: nowrap; font-weight: 750; }
 
 .feat-box {
-  padding: 1mm 3mm 2.4mm;
+  padding: 1.2mm 3.8mm 3mm;
   background: var(--panel);
 }
 
@@ -250,29 +248,32 @@
   border-bottom: .16mm solid var(--line);
 }
 
-.metrics b { font-size: 10pt; font-variant-numeric: tabular-nums; }
-.feat-box .note { margin-top: 1.6mm; font-size: 8.3pt; }
+.metrics b { font-size: 12.6pt; font-variant-numeric: tabular-nums; }
+.feat-box .note { margin-top: 2mm; font-size: 10.5pt; }
 
 .features-more { background: #f4f0e7; }
-.features-more .block h3 { margin-bottom: 3mm; }
+.chapter .block h3 { margin-bottom: 3.8mm; }
 .features-more .item + .item {
-  padding-top: 2.2mm;
+  padding-top: 2.8mm;
   border-top: .2mm solid var(--line);
 }
 
-.features-more .item b {
-  display: flex;
-  align-items: center;
-  gap: 1.7mm;
-  margin-bottom: 1mm;
-  font-size: 9.6pt;
+.item b {
+  display: block;
+  position: relative;
+  padding-left: 8.3mm;
+  font-size: 12.1pt;
   line-height: 1.45;
   font-weight: 650;
 }
 
+.features-more .item b { margin-bottom: 1.2mm; }
+
 .item svg {
-  width: 5mm;
-  height: 5mm;
+  position: absolute;
+  left: 0;
+  width: 6.2mm;
+  height: 6.2mm;
   fill: none;
   stroke: var(--vermilion);
   stroke-width: 1.7;
@@ -281,41 +282,41 @@
 }
 
 .features-more .item p {
-  font-size: 9.15pt;
+  font-size: 11.5pt;
   line-height: 1.56;
 }
 
 .search-show .items {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  column-gap: 2.2mm;
+  column-gap: 2.8mm;
 }
 
-.search-show .item { display: contents; }
-
-.search-show .item b {
-  font: 650 8.7pt/1.45 var(--serif);
-  white-space: nowrap;
+.search-show .item {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: baseline;
 }
+
+.search-show .item b { white-space: nowrap; }
 
 .search-show .item p {
-  font-size: 8.55pt;
-  line-height: 1.45;
-  text-align: left;
+  font-size: 10.5pt;
+  line-height: 1.4;
 }
 
-.search-show .item + .item b,
-.search-show .item + .item p {
-  margin-top: 1.3mm;
-  padding-top: 1.3mm;
+.search-show .item + .item {
+  margin-top: 1.2mm;
+  padding-top: 1.2mm;
   border-top: .16mm solid var(--line);
 }
 
-.search-show .block { margin-bottom: 2.2mm; }
+.search-show .block { margin-bottom: 2.8mm; }
 
 .dz-block {
   margin-top: auto;
-  padding-top: 2.5mm;
+  padding-top: 3.1mm;
   border-top: .2mm solid var(--line);
 }
 
@@ -323,21 +324,21 @@
 .dz-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1mm;
-  margin-bottom: 1mm;
+  gap: 1.2mm;
+  margin-bottom: 1.2mm;
 }
 
 .dz img { width: 100%; }
-.dz-row img { height: 20mm; }
-.dz-eye img { height: 29mm; object-position: center 43%; }
+.dz-row img { height: 24mm; }
+.dz-eye img { height: 35mm; object-position: center 43%; }
 
 .dz figcaption {
   display: flex;
   justify-content: space-between;
   color: var(--mute);
-  margin-block: 1mm 1.6mm;
-  font-size: 7pt;
+  margin-block: 1.2mm 2mm;
+  font-size: 8.8pt;
 }
 
 .dz figcaption b { color: var(--vermilion); }
-.dz p { font-size: 8.3pt; line-height: 1.52; }
+.dz p { font-size: 10.5pt; line-height: 1.52; }

@@ -20,6 +20,12 @@
   --line: #d9d2c5;
   --panel: #efeae1;
   --stage: #2a2622;
+  --bleed: 3mm;
+  --trim-width: 420mm;
+  --trim-height: 260mm;
+  --column: calc(var(--trim-width) / 3);
+  --sheet-width: calc(var(--trim-width) + var(--bleed) * 2);
+  --sheet-height: calc(var(--trim-height) + var(--bleed) * 2);
 }
 
 * { box-sizing: border-box; }
@@ -64,7 +70,7 @@ html, body {
 .stage { padding: 18px 24px 36px; }
 
 .sheet-label {
-  max-width: 1123px;
+  max-width: var(--sheet-width);
   margin: 0 auto 10px;
   display: flex;
   justify-content: space-between;
@@ -79,40 +85,72 @@ html, body {
 }
 
 .sheet {
-  width: 297mm;
-  height: 210mm;
+  width: var(--sheet-width);
+  height: var(--sheet-height);
   margin: 0 auto;
   display: grid;
+  grid-template-columns: calc(var(--column) + var(--bleed)) var(--column) 1fr;
+  grid-template-rows: 1fr;
   background: var(--paper);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
   position: relative;
   overflow: hidden;
 }
 
-/* 卷折：外面右侧的③与内面左侧的④是同一张窄页。 */
-.sheet.outside { grid-template-columns: 100mm 100mm 97mm; }
-.sheet.inside { grid-template-columns: 97mm 100mm 100mm; }
+/* 通栏图在同一印刷面内横跨三个折栏，图下三栏共用一条起始线。 */
+.sheet:has(> .panorama) {
+  grid-template-rows: calc(var(--banner-height) + var(--bleed)) minmax(0, 1fr);
+}
+.sheet > .panorama { grid-column: 1 / -1; position: relative; overflow: hidden; }
+.panorama ~ .panel { padding-top: 0; }
+.panorama > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 
+/* 屏幕上的裁切框和中栏两侧的折线，不进入印稿。 */
 .sheet::before,
 .sheet::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  border-left: 0.2mm dashed rgba(122, 117, 108, 0.45);
   z-index: 5;
   pointer-events: none;
 }
 
-.sheet::before { grid-column: 2 / 3; }
-.sheet::after { grid-column: 3 / 4; }
+.sheet::before {
+  inset: var(--bleed);
+  border: 1px solid #747474a6;
+}
+.sheet::after {
+  grid-column: 2 / 3;
+  inset: var(--bleed) 0;
+  border-inline: 1px dashed #7a756c99;
+}
 
 .panel {
   position: relative;
   overflow: hidden;
   background: var(--paper);
+  padding-block: var(--bleed);
+  padding-inline: var(--left-bleed, 0mm) var(--right-bleed, 0mm);
+}
+
+/* 按栏计数，前面的通栏图不占用第一栏的出血。 */
+.sheet > :nth-child(1 of .panel) { --left-bleed: var(--bleed); }
+.sheet > :nth-child(3 of .panel) { --right-bleed: var(--bleed); }
+
+/* 右栏顶部的独立配图向上、向右延伸至出血边。 */
+.back-art, .chapter-art {
+  width: calc(100% + var(--bleed));
+  height: calc(100% + var(--bleed));
+  margin-top: calc(-1 * var(--bleed));
+}
+.chapter:has(> .chapter-art) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--art-height) minmax(0, 1fr);
 }
 
 .panel-inner {
@@ -163,14 +201,6 @@ h2 {
 
 .foot { margin-top: auto; }
 
-@media screen and (max-width: 1200px) {
-  .sheet {
-    transform: scale(0.78);
-    transform-origin: top center;
-    margin-bottom: -46mm;
-  }
-}
-
 html[data-sheet] body { background: #fff; }
 
 html[data-sheet] .toolbar,
@@ -190,20 +220,33 @@ html[data-sheet] .sheet::after { display: none; }
 html[data-sheet="outside"] .stage:has(.inside),
 html[data-sheet="inside"] .stage:has(.outside) { display: none; }
 
+/* 单面截图只显示裁切后区域，不重排图文。 */
+@media screen {
+  html[data-sheet] .stage {
+    width: var(--trim-width);
+    height: var(--trim-height);
+    overflow: clip;
+  }
+  html[data-sheet] .sheet {
+    transform: translate(calc(-1 * var(--bleed)), calc(-1 * var(--bleed)));
+  }
+}
+
 @media print {
   html, body { background: #fff; }
   .toolbar, .sheet-label { display: none; }
   .stage { padding: 0; }
+  .stage + .stage { break-before: page; }
   .sheet {
     box-shadow: none;
     transform: none;
     margin: 0;
-    page-break-after: always;
+    break-inside: avoid;
   }
   .sheet::before,
   .sheet::after { display: none; }
   @page {
-    size: A4 landscape;
+    size: 426mm 266mm;
     margin: 0;
   }
 }
