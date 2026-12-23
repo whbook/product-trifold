@@ -11,7 +11,7 @@
 }
 
 .sheet {
-  font: 440 11.7pt/1.62 var(--sans);
+  font: 480 11.7pt/1.62 var(--serif);
   text-align: justify;
   text-wrap: pretty;
   line-break: strict;

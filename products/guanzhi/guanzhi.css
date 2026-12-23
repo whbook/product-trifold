@@ -45,7 +45,7 @@
               url("assets/mosaic.jpg") center top / cover;
 }
 
-.tour .panel-inner { padding-bottom: 7.5mm; }
+.tour .panel-inner { padding-bottom: 6.7mm; }
 .tour .eyebrow { color: #562706; }
 .tour h2 {
   font-size: 17pt;
@@ -86,16 +86,21 @@
 }
 
 /* 横幅下方以三行九图保留所有现场和机构名称。 */
-.gallery .panel-inner { padding-top: 6.2mm; }
+.gallery .panel-inner { padding-top: 6.2mm; justify-content: flex-start; }
 .gallery header, .gallery footer, .scan {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
+.gallery header { display: block; margin-bottom: 2.6mm; }
+.gallery h2 { font-size: 20.2pt; }
+.gallery footer { margin-top: auto; gap: 3.8mm; }
+.gallery footer > a { flex-direction: column; gap: .6mm; }
+.gallery footer .scan span { white-space: nowrap; }
 .scan img, .gallery footer img { width: 22mm; height: 22mm; }
-.scan { font-size: 9.1pt; gap: 2.5mm; color: var(--rust); }
-.site-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5mm; }
-.site-grid img { width: 100%; height: 22.5mm; }
+.scan { font-size: 9.1pt; gap: 2.5mm; color: var(--rust); line-height: 1.35; text-align: right; }
+.site-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5.06mm 2.5mm; }
+.site-grid img { width: 100%; height: 21.2mm; }
 .site-grid figcaption { text-align: left; text-wrap: balance; }
 .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 3.1mm; }
 .site-grid figcaption, .examples figcaption {
@@ -113,7 +118,7 @@
 }
 .publisher { font: 750 16.4pt/1.8 var(--serif); }
 .phone { font-size: 11.3pt; }
-.gallery footer > a { text-align: center; }
+.gallery footer > a { display: flex; text-align: center; color: #000; font-size: 8.4pt; line-height: 1.5; }
 .gallery footer img { margin: auto; }
 
 /* 封面 */
@@ -197,8 +202,15 @@
   color: white;
 }
 .chapter .panel-inner { padding-top: 6.2mm; }
+.closeup .panel-inner { justify-content: flex-start; }
+.closeup header { margin-bottom: 2.6mm; }
+.closeup .sequence { margin-bottom: 1.2mm; }
+.closeup .detail { margin-bottom: 3.2mm; }
 .chapter h2 { font-size: 20.2pt; }
 .management { background: #fcf0de; }
+.management .panel-inner { justify-content: flex-start; }
+.management header { margin-bottom: 2.6mm; }
+.management section { margin-top: auto; }
 .features section h3 { display: flex; align-items: center; margin-bottom: .6mm; }
 .features section p { padding-left: 5.6mm; }
 .features section h3::before {
@@ -210,17 +222,31 @@
   margin: .4mm 2.5mm 0 .5mm;
 }
 .outside .features section p { font-size: 11.6pt; }
-.player { height: 35mm; }
-.examples img, .player img { width: 100%; aspect-ratio: 16 / 9; }
+.player { height: auto; }
+.examples img { width: 100%; aspect-ratio: 16 / 9; }
+.player > img { width: 100%; height: auto; aspect-ratio: 3828 / 1911; }
 .player {
   display: grid;
-  grid-template-columns: 55mm 1fr;
+  grid-template-columns: 72mm 1fr;
   gap: 3.8mm;
   align-items: start;
   font-size: 9.2pt;
   line-height: 1.45;
 }
 .player b { display: block; font-size: 10.8pt; margin-bottom: .6mm; }
+.player .keys { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55mm; }
+.player .keys li { display: flex; align-items: center; gap: 1.1mm; font-size: 8pt; line-height: 1.2; white-space: nowrap; }
+.player .key-btns { display: flex; gap: .45mm; flex: 0 0 8.65mm; width: 8.65mm; }
+.player .key-btns img {
+  width: 4.1mm;
+  height: 4.1mm;
+  object-fit: contain;
+  object-position: center;
+  padding: .55mm;
+  box-sizing: border-box;
+  background: #3a2a1c;
+  border-radius: .55mm;
+}
 .sequence { position: relative; display: flex; gap: 1.2mm; align-items: center; }
 .sequence img { width: calc((100% - 2.5mm) / 3); aspect-ratio: 660 / 374; }
 .sequence::before, .sequence::after {
@@ -236,6 +262,28 @@
 .sequence::before { left: calc(33.333% - 2.7mm); }
 .sequence::after { right: calc(33.333% - 2.7mm); }
 .detail { position: relative; }
+.detail::before,
+.detail::after {
+  position: absolute;
+  top: -3.1mm;
+  left: calc(83.333% - 2.18mm);
+  width: 5mm;
+  height: 5mm;
+}
+.detail::before {
+  content: "";
+  z-index: 2;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.detail::after {
+  content: "›";
+  z-index: 3;
+  color: var(--rust);
+  font: bold 13.9pt/5mm Arial, sans-serif;
+  text-align: center;
+  transform: rotate(90deg) translateY(-0.19mm);
+}
 .detail img { width: 100%; height: 67.5mm; object-position: 50% 49%; }
 .detail figcaption {
   position: absolute;
