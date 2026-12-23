@@ -51,13 +51,13 @@
 
 ## 本地预览
 
-在本目录运行：
+在本目录运行（只需启动一次；如有旧的 `python -m http.server 8765`，请先停止）：
 
 ```powershell
-python -m http.server 8765
+python serve_preview.py
 ```
 
-浏览器打开：
+服务仅监听本机，页面、样式和图片均不缓存。首次从旧服务切换时，已访问过的地址请按一次 Ctrl+F5，之后普通刷新即可。浏览器打开：
 
 - 目录：http://127.0.0.1:8765/
 - 艺术维基：http://127.0.0.1:8765/products/artwiki/

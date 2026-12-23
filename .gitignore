@@ -12,3 +12,4 @@ Desktop.ini
 # 本地核对截图与导出稿
 /preview/
 *.pdf
+__pycache__/

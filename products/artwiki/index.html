@@ -6,7 +6,7 @@
   <title>艺术维基 · 等宽三折页</title>
   <link rel="stylesheet" href="../../shared/css/trifold.css?v=440-1">
   <link rel="stylesheet" href="../../shared/css/series.css?v=420-1">
-  <link rel="stylesheet" href="artwiki.css?v=440-6">
+  <link rel="stylesheet" href="artwiki.css?v=440-22">
   <script src="../../shared/js/preview.js"></script>
 </head>
 <body>
@@ -157,7 +157,7 @@
             <div class="items">
               <div class="item">
                 <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="14" height="14" rx="1"/><path d="M7 4V3h14v14h-1M3 17l5-5 4 4 2-2 3 3"/><circle cx="13" cy="11" r="1"/></svg>相似作品智能推荐</b>
-                <p>采用基于深度学习的图像相似度算法，综合分析作品的构图、色调、画面内容等多种因素，智能推荐与当前作品最为相似的作品。</p>
+                <p>基于深度学习技术的图像相似度算法，综合分析作品的构图、色调、画面内容等多种因素，智能推荐与当前作品完全相同或最为相似的作品。</p>
               </div>
               <div class="item">
                 <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 10.5l7-4m-7 7 7 4M18 8v8"/></svg>关联作品智能推荐</b>
@@ -168,16 +168,17 @@
                 <p>提供直观、精确的作品色调、颜料配比图示，艺术鉴赏和作品临摹更为方便。</p>
               </div>
               <div class="item">
-                <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6M6.5 10h7M10 6.5v7"/></svg>DeepZoom 图像放大展示技术</b>
-                <p>文件大小达数百 MB 乃至数 GB 的图像可极速加载、多倍放大，感受令人惊叹的细节之美。</p>
+                <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4Z"/><circle cx="7" cy="10" r="1.5"/></svg>虚拟镜头漫游视频录制</b>
+                <p>模拟摄像机在作品画面中进行推、拉、摇、移自由运镜，对超高精度、超大体积画面漫游，录制为高清 4K 视频，用于教学或自媒体发布。</p>
               </div>
               <div class="item">
                 <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 9-14 2 2-14 9-3Zm-11 17 6.5-6.5M14 4l2-2 6 6-2 2"/><circle cx="11" cy="13" r="2"/></svg>授课讲解自由涂鸦标注</b>
                 <p>放大欣赏时，可用鼠标（触摸屏设备则用手指或电子笔）在画面中进行自由书写和标注，方便授课教学。</p>
               </div>
-              <div class="item">
-                <b><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4Z"/><circle cx="7" cy="10" r="1.5"/></svg>全画虚拟镜头漫游 4K 视频录制</b>
-                <p>模拟摄像机在作品画面中进行推、拉、摇、移自由运镜，对超高精度、超大体积画面漫游，录制为高清 4K 视频，用于教学或自媒体发布。</p>
+              <div class="item dz-ref">
+                <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M16 16l6 6M6.5 10h7M10 6.5v7"/></svg>超高分辨率超大体积作品展示</b>
+                <p>体积数百乃至数千兆（MB）的作品图像可流畅加载、多倍放大，感受令人惊叹的细节之美。</p>
+                <p class="dz-cue">放大示例见右栏</p>
               </div>
             </div>
           </section>
@@ -199,7 +200,7 @@
             <div class="items">
               <div class="item">
                 <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 4H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3h1v4l5-4h6a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Z"/><path d="m12 7 1.2 2.8L16 11l-2.8 1.2L12 15l-1.2-2.8L8 11l2.8-1.2Z"/></svg>AI 自然语言检索</b>
-                <p>使用全库作品和元数据训练私域艺术模型，支持以自然语言对话方式检索全库作品和信息，并撰写具有专业水准的艺术文稿。</p>
+                <p>全库作品和元数据均完成AI处理，支持以自然语言对话方式检索全库作品和信息，或撰写具有专业水准的艺术文稿。</p>
               </div>
               <div class="item">
                 <b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6M7 8V7h6v1m-3-1v6m-1.5 0h3"/></svg>关键字检索</b>
@@ -221,7 +222,7 @@
           </section>
 
           <section class="dz-block">
-            <h3>高分辨率超大体积作品展示</h3>
+            <h3>超高分辨率超大体积作品展示效果</h3>
             <figure class="dz">
               <div class="dz-row">
                 <img src="assets/dz-01.jpg" alt="埃利诺及其儿子的肖像，全图局部">
@@ -229,10 +230,9 @@
                 <img src="assets/dz-03.jpg" alt="放大至眼部">
               </div>
               <div class="dz-eye">
-                <img src="assets/dz-04.jpg" alt="继续放大后可见颜料裂纹与笔触">
+                <img src="assets/dz-04.jpg?v=3" alt="继续放大后可见颜料裂纹与笔触">
               </div>
               <figcaption>埃利诺及其儿子的肖像　[意大利]　布隆齐诺 <b>3973 MB</b></figcaption>
-              <p>使用 DeepZoom“图像金字塔算法”技术，预先为每幅作品生成数百、数千乃至数万个 256 × 256 像素的“图像瓦片”，用户放大欣赏作品时，仅加载屏幕区域的图像瓦片，操作体验顺滑流畅。在感受令人惊叹的细节的同时，图像加载速度反而更快，流量消耗反而更小。</p>
             </figure>
           </section>
         </div>
