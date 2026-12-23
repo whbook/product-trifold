@@ -23,7 +23,7 @@
 
 /* 封面 */
 .cover {
-  background: #fffaf0 url("assets/cover.jpg") center / cover;
+  background: #fffaf0 url("assets/cover.jpg?v=2") center / cover;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -71,17 +71,7 @@
 /* 介绍栏 */
 .copy p + p { margin-top: 2.8mm; }
 .copy p:nth-child(3) { margin-top: 4.4mm; }
-.scale { position: relative; }
-.scale img { width: 100%; }
-.scale figcaption {
-  position: absolute;
-  top: 7.5mm;
-  left: 6.2mm;
-  font-size: 10.1pt;
-  color: var(--mute);
-}
-.scale b { display: block; font-size: 18.9pt; line-height: 1.4; }
-.scale b + b { margin-top: 5mm; }
+.scale svg { display: block; width: 100%; height: auto; }
 .estimate {
   padding: 4.4mm 5mm;
   border-top: .45mm solid var(--vermilion);
