@@ -82,8 +82,7 @@
 .cover a {
   display: inline-block;
   margin-top: 12.5mm;
-  font: 520 12pt/1.4 var(--sans);
-  letter-spacing: .045em;
+  font: 480 11.7pt/1.62 var(--serif);
 }
 .cover svg { position: absolute; bottom: 0; left: 0; width: 100%; stroke: none; }
 
