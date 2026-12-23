@@ -20,7 +20,7 @@
   --line: #d9d2c5;
   --panel: #efeae1;
   --stage: #2a2622;
-  --bleed: 3mm;
+  --bleed: 10mm;
   --trim-width: 420mm;
   --trim-height: 260mm;
   --column: calc(var(--trim-width) / 3);
@@ -246,7 +246,7 @@ html[data-sheet="inside"] .stage:has(.outside) { display: none; }
   .sheet::before,
   .sheet::after { display: none; }
   @page {
-    size: 426mm 266mm;
+    size: 440mm 280mm;
     margin: 0;
   }
 }

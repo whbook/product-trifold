@@ -74,9 +74,32 @@
 .access div { padding-block: 3.2mm; }
 .access div + div { border-top: .2mm solid var(--line); }
 .access dt { font-size: 14.5pt; margin-bottom: 1.2mm; font-weight: 750; }
+.back footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4mm;
+  text-align: left;
+}
 .publisher { font: 750 15.1pt var(--serif); letter-spacing: .07em; }
 .back .phone { margin-top: 2.2mm; font-size: 11.3pt; }
 .phone a { font-weight: 700; letter-spacing: .05em; }
+.intro-qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1mm;
+  color: var(--mute);
+  font-size: 8.4pt;
+  letter-spacing: .08em;
+}
+.intro-qr img {
+  width: 22mm;
+  height: 22mm;
+  padding: 1.2mm;
+  background: #fff;
+  object-fit: contain;
+}
 
 /* A 面宫殿图独立成栏；B 面两翼的栏目和设备围绕中间的字标。 */
 .sheet { --art-height: 82mm; --banner-height: 101mm; }
@@ -122,12 +145,19 @@
 .topics figure:nth-child(even) { background: linear-gradient(110deg,#a34868,#a6633e); }
 .topics img { width: 100%; aspect-ratio: 1.12; }
 .topics figcaption { font: 600 9.8pt/6.9mm var(--serif); }
-.devices { gap: 12.5mm; }
+.devices {
+  width: 100%;
+  justify-content: center;
+  gap: 12.5mm;
+  transform: perspective(162.5mm) rotateY(20deg);
+}
+.right .devices { transform: perspective(162.5mm) rotateY(-20deg); }
 .devices figure {
   width: 39mm;
   padding: 2.5mm 1.2mm 2mm;
-  background: #edf6ff22;
-  border: .2mm solid #b2dcff59;
+  overflow: hidden;
+  background: #163a78;
+  border: .2mm solid #9bc4ea;
   border-radius: 3.1mm;
 }
 .devices img { width: 100%; height: 21mm; object-fit: contain; }
@@ -143,6 +173,7 @@
 
 .research { background: var(--panel); }
 .chapter .panel-inner { display: grid; grid-template-rows: auto repeat(4, 1fr); padding-block: 6.2mm 5mm; }
+.inside .chapter .panel-inner { grid-template-rows: auto repeat(4, minmax(0, 1fr)); }
 .chapter .sec-head { margin-bottom: .8mm; padding-bottom: 3.1mm; }
 .chapter .sec-head img { width: 21mm; height: 21mm; }
 .chapter .panel-inner > section { padding-block: 3mm 1.2mm; }

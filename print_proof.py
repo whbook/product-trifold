@@ -11,9 +11,9 @@ import fitz  # PyMuPDF
 
 ROOT = Path(__file__).resolve().parent
 MM = 72 / 25.4
-WIDTH, HEIGHT, BLEED = 420, 260, 3
+WIDTH, HEIGHT, BLEED = 420, 260, 10
 FOLDS = (WIDTH / 3, WIDTH * 2 / 3)
-MARGIN = 33  # 参考件从媒体框到成品边的距离，单位 pt
+MARGIN = (BLEED + 9) * MM  # 出血外留 1 mm 间隔、6 mm 角线和 2 mm 空白
 MEDIA = fitz.Rect(0, 0, WIDTH * MM + 2 * MARGIN, HEIGHT * MM + 2 * MARGIN)
 TRIM = MEDIA + (MARGIN, MARGIN, -MARGIN, -MARGIN)
 PAPER = TRIM + (-BLEED * MM, -BLEED * MM, BLEED * MM, BLEED * MM)
@@ -25,11 +25,12 @@ ARTWORK = fitz.Rect(0, 0, round(PAPER.width / CSS_PX) * CSS_PX,
 def add_crop_marks(page):
     """角线与出血之间留 1 mm；折位仅作屏幕参考。"""
     marks = page.new_shape()
+    gap = (BLEED + 1) * MM
+    end = gap + 6 * MM
     for x, dx in ((TRIM.x0, -1), (TRIM.x1, 1)):
         for y, dy in ((TRIM.y0, -1), (TRIM.y1, 1)):
-            gap = (BLEED + 1) * MM
-            marks.draw_line((x + dx * gap, y), (x + dx * 10 * MM, y))
-            marks.draw_line((x, y + dy * gap), (x, y + dy * 10 * MM))
+            marks.draw_line((x + dx * gap, y), (x + dx * end, y))
+            marks.draw_line((x, y + dy * gap), (x, y + dy * end))
     marks.finish(width=0.25, color=(0, 0, 0, 1), closePath=False)
     marks.commit()
 
@@ -80,7 +81,7 @@ def proof(browser, source, output):
                 # Chromium 按设备单位取整。仅校正微小误差，拒绝误选 A4 等缩放稿。
                 if max(abs(original.rect.width - PAPER.width),
                        abs(original.rect.height - PAPER.height)) > 0.3 * MM:
-                    raise ValueError(f"{product}：打印画板不是 426 × 266 mm")
+                    raise ValueError(f"{product}：打印画板不是 {WIDTH + 2 * BLEED} × {HEIGHT + 2 * BLEED} mm")
                 page = pdf.new_page(width=MEDIA.width, height=MEDIA.height)
                 # 去掉浏览器在画板右、下多出的不足一像素的白边，保留完整出血。
                 page.show_pdf_page(PAPER, src, i, clip=ARTWORK, keep_proportion=False)
