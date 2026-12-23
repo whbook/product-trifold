@@ -30,6 +30,10 @@
       index.html
       aibook.css
       assets/
+    epochai/                 AI数字编年史
+      index.html
+      epochai.css
+      assets/
 ```
 
 以后新增产品时，复制 `products/artwiki/` 为新目录，替换文案、图片和产品样式即可。通用折线、纸张尺寸和打印规则不要写进产品目录。
@@ -56,6 +60,7 @@ python -m http.server 8765
 - 触点通：http://127.0.0.1:8765/products/touchdown/
 - 观致：http://127.0.0.1:8765/products/guanzhi/
 - 妙笔书生：http://127.0.0.1:8765/products/aibook/
+- AI数字编年史：http://127.0.0.1:8765/products/epochai/
 
 单面核对可用：
 
@@ -63,6 +68,14 @@ python -m http.server 8765
 - http://127.0.0.1:8765/products/artwiki/?sheet=inside
 
 当前阶段只改 HTML，不导出 PDF。确认版式后再导出。
+
+## AI数字编年史本版依据
+
+- 封面采用供图 `PixPin_2026-12-23_09-22-24.png`（本地同像素素材 `assets/robot.png`），保留原字标，副标题为“地方与行业史志文献智能应用解决方案”，网址为 http://epochai2.longmaiyun.cn 。
+- 内折页介绍行业现状与 AI 对文史研究的作用。内面依次呈现史料溯源、数据集与训练、平台方案、建设路径及项目优势。使用栏内示意图，不使用通栏长卷、具体史事或项目案例。
+- 准确度 99.97% 及抽样核验脚注来自本版供稿，不代表所有项目的交付保证。
+- 封底列出适用单位和联系方式，工作平台二维码指向 https://epochai2.longmaiyun.cn/ 。
+- 封底联系信息：文化发展出版社，石女士，186-1121-4321。方案二维码指向 https://longmai.link/epochai_readme 。
 
 ## 妙笔书生本版依据
 
