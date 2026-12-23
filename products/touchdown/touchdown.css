@@ -118,9 +118,9 @@
   justify-content: space-between;
   padding: 11.2mm 6.2mm 8.8mm;
 }
-.panorama .wing { padding: 14mm 10mm 8.8mm; }
-.panorama .left { padding-left: calc(11mm + var(--bleed)); }
-.panorama .right { padding-right: calc(11mm + var(--bleed)); }
+.panorama .wing { padding: 14mm 6mm 8.8mm; }
+.panorama .left { padding-left: calc(15mm + var(--bleed)); }
+.panorama .right { padding-right: calc(15mm + var(--bleed)); }
 .panorama .center { justify-content: start; text-shadow: 0 .6mm 2.5mm #03183880; }
 .panorama .slogan { letter-spacing: .24em; padding-left: .24em; font-size: 13.9pt; }
 .panorama .name { margin-block: 7.5mm 4.4mm; font-size: 42.8pt; letter-spacing: .18em; padding-left: .18em; }
@@ -130,9 +130,9 @@
   width: 100%;
   gap: 1.2mm;
   align-items: center;
-  transform: perspective(162.5mm) rotateY(20deg);
+  transform: translateX(10mm) perspective(162.5mm) rotateY(20deg);
 }
-.right .topics { transform: perspective(162.5mm) rotateY(-20deg); }
+.right .topics { transform: translateX(-10mm) perspective(162.5mm) rotateY(-20deg); }
 .topics figure {
   flex: 1;
   min-width: 0;
@@ -149,9 +149,9 @@
   width: 100%;
   justify-content: center;
   gap: 12.5mm;
-  transform: perspective(162.5mm) rotateY(20deg);
+  transform: translateX(10mm);
 }
-.right .devices { transform: perspective(162.5mm) rotateY(-20deg); }
+.right .devices { transform: translateX(-10mm); }
 .devices figure {
   width: 39mm;
   padding: 2.5mm 1.2mm 2mm;
