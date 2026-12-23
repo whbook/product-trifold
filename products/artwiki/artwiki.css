@@ -40,6 +40,16 @@
   mix-blend-mode: multiply;
 }
 
+@media print {
+  /* Chrome 把封面 mask/multiply 写成软遮罩，转曲后拼贴会丢。印刷改用已烘焙图。 */
+  .cover-art {
+    content: url("assets/cover-art-print.jpg");
+    mask-image: none;
+    -webkit-mask-image: none;
+    mix-blend-mode: normal;
+  }
+}
+
 .cover-brand {
   display: flex;
   flex-direction: column;
