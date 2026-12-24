@@ -11,6 +11,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import fitz
+import numpy as np
 import pikepdf
 from PIL import Image, ImageCms
 
@@ -153,6 +154,24 @@ def make_cmyk_transform(icc):
     )
 
 
+def rgb_luma(rgb):
+    r, g, b = rgb
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def use_k_only(rgb):
+    """中性黑、深灰和近黑走单黑；彩色与浅色纸底仍按四色分色。"""
+    chroma = max(rgb) - min(rgb)
+    luma = rgb_luma(rgb)
+    if chroma <= 16 and luma <= 210:
+        return True
+    return luma <= 48 and chroma <= 30
+
+
+def k_from_rgb(rgb):
+    return 1 - rgb_luma(rgb) / 255
+
+
 def convert_cmyk(src, dest, icc):
     outlined = dest.with_name(dest.stem + "-outline.pdf")
     outline(src, outlined)
@@ -161,10 +180,8 @@ def convert_cmyk(src, dest, icc):
     @lru_cache(maxsize=8192)
     def rgb_to_cmyk(r, g, b):
         rgb = tuple(max(0, min(255, round(v * 255))) for v in (r, g, b))
-        # 深灰文字走单黑，避免小字套印发虚；照片仍按 ICC 分色。
-        if max(rgb) - min(rgb) <= 10 and max(rgb) <= 90:
-            k = 1 - (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255
-            return (0.0, 0.0, 0.0, k)
+        if use_k_only(rgb):
+            return (0.0, 0.0, 0.0, k_from_rgb(rgb))
         px = ImageCms.applyTransform(Image.new("RGB", (1, 1), rgb), xform).getpixel((0, 0))
         return tuple(v / 255 for v in px)
 
@@ -183,6 +200,14 @@ def convert_cmyk(src, dest, icc):
 
         return GRAY_OP.sub(repl_gray, RGB_OP.sub(repl_rgb, text)).encode("latin1")
 
+    def write_image(obj, image, color_space):
+        obj.write(zlib.compress(image.tobytes()), filter=pikepdf.Name("/FlateDecode"))
+        obj.ColorSpace = color_space
+        obj.BitsPerComponent = 8
+        obj.Width, obj.Height = image.size
+        if "/Decode" in obj:
+            del obj.Decode
+
     def convert_image(obj):
         cs = obj.get("/ColorSpace")
         if cs in ("/DeviceCMYK", "/DeviceGray"):
@@ -190,13 +215,23 @@ def convert_cmyk(src, dest, icc):
         image = pikepdf.PdfImage(obj).as_pil_image()
         if image.mode in ("1", "L"):
             return
-        cmyk = ImageCms.applyTransform(image.convert("RGB"), xform)
-        obj.write(zlib.compress(cmyk.tobytes()), filter=pikepdf.Name("/FlateDecode"))
-        obj.ColorSpace = pikepdf.Name.DeviceCMYK
-        obj.BitsPerComponent = 8
-        obj.Width, obj.Height = cmyk.size
-        if "/Decode" in obj:
-            del obj.Decode
+        rgb = image.convert("RGB")
+        arr = np.asarray(rgb)
+        chroma = arr.max(axis=2).astype(np.int16) - arr.min(axis=2).astype(np.int16)
+        luma = 0.2126 * arr[:, :, 0] + 0.7152 * arr[:, :, 1] + 0.0722 * arr[:, :, 2]
+        if float((chroma <= 16).mean()) >= 0.995:
+            gray = Image.fromarray(np.clip(np.rint(luma), 0, 255).astype(np.uint8), mode="L")
+            write_image(obj, gray, pikepdf.Name.DeviceGray)
+            return
+        cmyk = ImageCms.applyTransform(rgb, xform)
+        out = np.array(cmyk)
+        k_mask = ((chroma <= 16) & (luma <= 210)) | ((luma <= 48) & (chroma <= 30))
+        if np.any(k_mask):
+            out[k_mask, 0] = 0
+            out[k_mask, 1] = 0
+            out[k_mask, 2] = 0
+            out[k_mask, 3] = np.clip(np.rint(255 - luma[k_mask]), 0, 255).astype(np.uint8)
+        write_image(obj, Image.fromarray(out, mode="CMYK"), pikepdf.Name.DeviceCMYK)
 
     def walk(resources, seen):
         if not resources or "/XObject" not in resources:
