@@ -85,6 +85,7 @@
   font: 480 11.7pt/1.62 var(--serif);
 }
 .cover svg { position: absolute; bottom: 0; left: 0; width: 100%; stroke: none; }
+.cover svg :is(g, path, use) { stroke-width: .38; }
 
 /* 适用单位与咨询 */
 .panel.back { padding-bottom: 0; background: var(--mist); }
