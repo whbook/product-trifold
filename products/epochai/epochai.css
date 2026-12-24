@@ -75,9 +75,15 @@
   text-align: center;
   color: var(--blue);
   background: linear-gradient(white 60%, #edf5ff);
+  padding-top: calc(8.4mm + var(--bleed));
 }
-.cover h2 { margin: 45mm 8.8mm 0; }
+.cover .publisher-mark {
+  width: 52mm;
+  margin: 0 auto;
+}
+.cover h2 { margin: 16mm 8.8mm 0; }
 .cover img { width: 100%; height: auto; }
+.cover img.publisher-mark { width: 52mm; }
 .subtitle { padding-top: 6.2mm; font: 720 14.7pt/1.5 var(--serif); letter-spacing: .045em; }
 .cover a {
   display: inline-block;

@@ -131,16 +131,31 @@
   background:
     linear-gradient(to top, #fff6e21c 0%, #fff6e24d 34%, #fff8ecb8 66%, #fffaf0d6 86%, #fffaf0e6 100%),
     url("assets/palace.jpg?v=warm-1") center 32% / cover;
-  padding-top: calc(8.8mm + var(--bleed));
+  padding-top: calc(6.4mm + var(--bleed));
 }
-.title img { width: 15mm; margin: auto; }
+.title .publisher-mark {
+  width: 52mm;
+  margin: 0 auto 3.6mm;
+}
+.title img:not(.publisher-mark) {
+  width: 16.2mm;
+  margin: auto;
+  filter:
+    drop-shadow(0 0 1.2mm #fffaf0)
+    drop-shadow(0 0 2.8mm #fff8ece6)
+    drop-shadow(0 .3mm .55mm #5a2d0d33);
+}
 .title h2 {
   font-size: 54.2pt;
   font-weight: 900;
   letter-spacing: .14em;
   text-indent: .14em;
   margin-top: 1.2mm;
-  color: #f7941d;
+  color: #4f220c;
+  text-shadow:
+    0 0 1.2mm #fffaf0,
+    0 0 2.8mm #fff8ece6,
+    0 .3mm .55mm #5a2d0d33;
 }
 .title h2 span {
   display: block;
@@ -148,16 +163,22 @@
   font-size: 21.4pt;
   letter-spacing: .22em;
   text-indent: .22em;
+  color: #7a3410;
+  text-shadow:
+    0 0 1.1mm #fffaf0,
+    0 0 2.4mm #fff8ece0;
 }
 .title p {
   width: fit-content;
-  margin: 5mm auto 0;
-  padding: 1.1mm 2.4mm 1.2mm calc(2.4mm + .45em);
-  border-radius: 1.8mm;
-  background: var(--vermilion);
-  color: #fff;
+  margin: 4.4mm auto 0;
+  color: #4f220c;
   font: 750 13.2pt var(--serif);
   letter-spacing: .45em;
+  text-indent: .45em;
+  text-shadow:
+    0 0 1.1mm #fffaf0,
+    0 0 2.4mm #fff8ece0,
+    0 .3mm .55mm #5a2d0d33;
 }
 .cover .panel-inner { height: calc(112mm + var(--bleed)); padding: 5.6mm 10mm 0 calc(10mm + var(--bleed)); }
 .cover h3 { font-size: 17.6pt; }

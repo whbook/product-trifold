@@ -27,8 +27,12 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: calc(19mm + var(--bleed));
+  padding-top: calc(8.2mm + var(--bleed));
   text-align: center;
+}
+.cover .publisher-mark {
+  width: 50mm;
+  margin-bottom: 7.2mm;
 }
 .brand { width: 16mm; height: 16mm; }
 .cover h2 {

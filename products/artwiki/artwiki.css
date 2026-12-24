@@ -54,8 +54,16 @@
   display: flex;
   flex-direction: column;
   gap: 4.4mm;
-  margin-bottom: 16mm;
+  margin-bottom: 32mm;
   align-items: center;
+}
+
+.cover .publisher-mark {
+  position: absolute;
+  left: calc(50% + var(--bleed) / 2);
+  bottom: calc(7.2mm + var(--bleed));
+  width: 52mm;
+  transform: translateX(-50%);
 }
 
 .cover-brand img {
@@ -88,8 +96,8 @@
 .cover-rule {
   display: block;
   width: 100%;
-  height: 5mm;
-  margin-top: 4.2mm;
+  height: 8mm;
+  margin-top: 3mm;
 }
 .cover .cover-slogan {
   margin-top: 2.6mm;

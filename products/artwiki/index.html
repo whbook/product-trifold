@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>艺术维基 · 等宽三折页</title>
   <link rel="stylesheet" href="../../shared/css/trifold.css?v=440-1">
-  <link rel="stylesheet" href="../../shared/css/series.css?v=420-1">
-  <link rel="stylesheet" href="artwiki.css?v=440-23">
+  <link rel="stylesheet" href="../../shared/css/series.css?v=420-2">
+  <link rel="stylesheet" href="artwiki.css?v=440-25">
   <script src="../../shared/js/preview.js"></script>
 </head>
 <body>
@@ -36,19 +36,43 @@
           <div>
             <p class="cover-name">艺术维基</p>
             <p class="cover-sub">全球艺术资源库</p>
-            <svg class="cover-rule" viewBox="0 0 280 20" aria-hidden="true">
-              <path d="M0 10h118M162 10h118" fill="none" stroke="#8c6840" stroke-width="0.7"/>
-              <g fill="none" stroke="#8c6840" stroke-width="0.95" stroke-linejoin="round">
-                <path d="M16 10l5.2-4.4 5.2 4.4-5.2 4.4zM34 10l5.2-4.4 5.2 4.4-5.2 4.4zM52 10l5.2-4.4 5.2 4.4-5.2 4.4zM70 10l5.2-4.4 5.2 4.4-5.2 4.4zM88 10l5.2-4.4 5.2 4.4-5.2 4.4zM106 10l5.2-4.4 5.2 4.4-5.2 4.4z"/>
-                <path d="M174 10l5.2-4.4 5.2 4.4-5.2 4.4zM192 10l5.2-4.4 5.2 4.4-5.2 4.4zM210 10l5.2-4.4 5.2 4.4-5.2 4.4zM228 10l5.2-4.4 5.2 4.4-5.2 4.4zM246 10l5.2-4.4 5.2 4.4-5.2 4.4zM264 10l5.2-4.4 5.2 4.4-5.2 4.4z"/>
-                <path d="M140 2.4l9.2 7.6-9.2 7.6-9.2-7.6z"/>
-                <path d="M140 6.2l4.6 3.8-4.6 3.8-4.6-3.8z"/>
+            <svg class="cover-rule" viewBox="0 0 280 36" aria-hidden="true">
+              <defs>
+                <linearGradient id="cover-gold" gradientUnits="userSpaceOnUse" x1="140" y1="6" x2="140" y2="30">
+                  <stop offset="0" stop-color="#f8e7a8"/>
+                  <stop offset=".18" stop-color="#c4922a"/>
+                  <stop offset=".46" stop-color="#fff4c8"/>
+                  <stop offset=".7" stop-color="#b8860b"/>
+                  <stop offset="1" stop-color="#6f4e0e"/>
+                </linearGradient>
+                <linearGradient id="cover-gold-line" gradientUnits="userSpaceOnUse" x1="12" y1="15" x2="268" y2="21">
+                  <stop offset="0" stop-color="#7a5810"/>
+                  <stop offset=".18" stop-color="#c9a227"/>
+                  <stop offset=".5" stop-color="#efd48a"/>
+                  <stop offset=".82" stop-color="#c9a227"/>
+                  <stop offset="1" stop-color="#7a5810"/>
+                </linearGradient>
+              </defs>
+              <g fill="none" stroke="url(#cover-gold-line)" stroke-width="2.55" stroke-linecap="round">
+                <path d="M18 18h86"/>
+                <path d="M176 18h86"/>
               </g>
-              <path d="M140 10l3.2-2.6 3.2 2.6-3.2 2.6z" fill="#8c6840"/>
+              <circle cx="12" cy="18" r="2.45" fill="url(#cover-gold)"/>
+              <circle cx="268" cy="18" r="2.45" fill="url(#cover-gold)"/>
+              <g fill="none" stroke="url(#cover-gold)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M106 18c8.4 0 11.2-8.6 19.6-8.6 6.2 0 8.6 5.4 14.4 5.4"/>
+                <path d="M174 18c-8.4 0-11.2-8.6-19.6-8.6-6.2 0-8.6 5.4-14.4 5.4"/>
+                <path d="M106 18c8.4 0 11.2 8.6 19.6 8.6 6.2 0 8.6-5.4 14.4-5.4"/>
+                <path d="M174 18c-8.4 0-11.2 8.6-19.6 8.6-6.2 0-8.6-5.4-14.4-5.4"/>
+                <path d="M126.2 12.4c2.8-4.4 7.8-5.6 13.8-5.6s11 1.2 13.8 5.6"/>
+                <path d="M126.2 23.6c2.8 4.4 7.8 5.6 13.8 5.6s11-1.2 13.8-5.6"/>
+              </g>
+              <ellipse cx="140" cy="18" rx="2.7" ry="2.15" fill="url(#cover-gold)"/>
             </svg>
             <p class="cover-slogan">全新艺境　由此开启</p>
           </div>
         </div>
+        <img class="publisher-mark" src="../../shared/assets/publisher-logo.png" alt="文化发展出版社">
       </section>
 
       <section class="panel flap">
