@@ -424,7 +424,7 @@
   text-align: center;
   transform: rotate(90deg) translateY(-0.19mm);
 }
-.dz-eye img { height: auto; aspect-ratio: 2897 / 1219; }
+.dz-eye img { height: 48.4mm; object-fit: cover; object-position: center 42%; }
 
 .dz figcaption {
   display: flex;
